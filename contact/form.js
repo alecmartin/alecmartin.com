@@ -2,6 +2,9 @@ const form = document.querySelector('form');
 const otherChoice = document.querySelector('#other-choice');
 const other = document.querySelector('#other');
 const button = form.querySelector('button');
+const confirmation = document.querySelector('dialog');
+const details = document.querySelector('#confirmation-details');
+confirmation.querySelector('button').addEventListener('click', () => confirmation.close());
 const notice = form.querySelector('[role="status"]');
 
 // Turnstile's flexible widget requires at least 300 pixels.
@@ -55,7 +58,6 @@ form.addEventListener('submit', async event => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         email: data.get('email'),
-        receipt: data.has('receipt'),
         phone,
         call: data.has('call'),
         text: data.has('text'),
@@ -70,12 +72,14 @@ form.addEventListener('submit', async event => {
     if (response.status === 204) {
       form.reset();
       updateOther();
-      notice.textContent = 'Thanks! Your message has been sent.';
-      if (data.has('receipt')) {
-        notice.textContent += response.headers.get('X-Receipt') === 'sent'
-          ? ' A copy and receipt are on their way to your email.'
-          : ' We couldn’t confirm your email copy. No need to resubmit.';
-      }
+      notice.textContent = '';
+      const email = data.get('email');
+      details.textContent = response.headers.get('X-Receipt') === 'sent'
+        ? `A copy of your message and a submission receipt were sent to ${email}.`
+        : `Your message went through, but we couldn’t confirm the copy and receipt to ${email}. You don’t need to resubmit.`;
+      button.disabled = false;
+      button.focus({ preventScroll: true });
+      confirmation.showModal();
     } else if (response.status === 403) {
       verificationError();
     } else if (response.status === 400) {

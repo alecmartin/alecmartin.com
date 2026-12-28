@@ -81,7 +81,7 @@ form { grid-template-columns: 1fr 1fr; align-items: start; }
 fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
 legend, .fields > label { font-weight: 600; padding: 0; color: var(--ink); }
 .hint { margin: .15rem 0 .8rem; color: var(--soft); font-size: 1.125rem; }
-fieldset label, .fields > label.receipt {
+fieldset label {
   display: flex;
   gap: .75rem;
   padding: .45rem 0;
@@ -104,10 +104,20 @@ input[type=checkbox] {
   column-gap: 1.5rem;
   margin: -.9rem 0 .7rem;
 }
-.permissions label, .receipt { gap: .5rem; font-size: 1.125rem; }
-.permissions input, .receipt input { margin-top: .2rem; }
+.permissions label { gap: .5rem; font-size: 1.125rem; }
+.permissions input { margin-top: .2rem; }
 .fields > label { display: block; margin-bottom: 1.15rem; }
-.fields > label.receipt { margin: -.65rem 0 .6rem; font-weight: 400; }
+dialog {
+  width: min(90%, 26rem);
+  border: 1px solid var(--rule);
+  border-radius: .55rem;
+  background: var(--paper);
+  color: var(--text);
+  padding: clamp(1.4rem, 5vw, 2rem);
+}
+dialog::backdrop { background: rgb(20 15 20 / 45%); }
+dialog h2 { margin: 0; font-size: 2rem; line-height: 1.1; font-weight: 500; color: var(--ink); }
+dialog p { overflow-wrap: anywhere; }
 .cf-turnstile { min-height: 65px; margin-bottom: 1rem; }
 input:is([type=text], [type=email], [type=tel]):not([hidden]), textarea {
   display: block;

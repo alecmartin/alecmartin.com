@@ -46,12 +46,17 @@
         </fieldset>
         <label>Subject<input type="text" name="subject" maxlength="150" required></label>
         <label>Message<textarea name="body" rows="6" maxlength="6000" required></textarea></label>
-        <label class="receipt"><input type="checkbox" name="receipt"> Email me a copy and submission receipt</label>
+        <p class="hint">You’ll receive a copy and receipt by email.</p>
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAHGMv__PC_INA3mv" data-size="flexible" data-action="contact" data-appearance="always" data-error-callback="verificationError"></div>
         <button disabled>Send message</button>
         <p role="status" aria-live="polite"></p>
       </div>
     </form>
+    <dialog aria-labelledby="confirmation-title" aria-describedby="confirmation-details">
+      <h2 id="confirmation-title">Message sent</h2>
+      <p id="confirmation-details"></p>
+      <button type="button" autofocus>Close</button>
+    </dialog>
   </main>
   <footer>© 2026 Alec Martin Technical LLC</footer>
 </body>
