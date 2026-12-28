@@ -55,6 +55,7 @@ form.addEventListener('submit', async event => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         email: data.get('email'),
+        receipt: data.has('receipt'),
         phone,
         call: data.has('call'),
         text: data.has('text'),
@@ -70,6 +71,11 @@ form.addEventListener('submit', async event => {
       form.reset();
       updateOther();
       notice.textContent = 'Thanks! Your message has been sent.';
+      if (data.has('receipt')) {
+        notice.textContent += response.headers.get('X-Receipt') === 'sent'
+          ? ' A copy and receipt are on their way to your email.'
+          : ' We couldn’t confirm your email copy. No need to resubmit.';
+      }
     } else if (response.status === 403) {
       verificationError();
     } else if (response.status === 400) {
