@@ -22,6 +22,12 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   if (button.disabled) return;
   const data = new FormData(form);
+  const phone = data.get('phone').trim();
+  if (!phone && (data.has('call') || data.has('text'))) {
+    form.elements.phone.focus();
+    notice.textContent = 'Add a phone number or uncheck the phone permissions.';
+    return;
+  }
   for (const key of ['subject', 'body', 'other']) {
     if (data.has(key) && !data.get(key).trim()) {
       form.elements[key].focus();
@@ -45,6 +51,9 @@ form.addEventListener('submit', async event => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         email: data.get('email'),
+        phone,
+        call: data.has('call'),
+        text: data.has('text'),
         inquiry: data.getAll('inquiry'),
         other: data.get('other'),
         subject: data.get('subject'),
