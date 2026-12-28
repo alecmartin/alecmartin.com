@@ -66,7 +66,7 @@ h1 {
 }
 .portrait { width: 100%; height: auto; border-radius: 8%; }
 article { font-size: clamp(1.25rem, 1.6vw, 1.375rem); line-height: 1.4; overflow-wrap: anywhere; }
-article p { margin: 0 0 1em; }
+article p { margin: 0 0 1em; font-style: normal; font-synthesis: none; }
 .action { display: inline-flex; font-weight: 600; margin-top: .4rem; }
 .action, .action:hover { text-decoration: none; border-bottom: 1px solid; padding-bottom: .12rem; }
 footer {
