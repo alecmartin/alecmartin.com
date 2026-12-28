@@ -4,6 +4,10 @@ const other = document.querySelector('#other');
 const button = form.querySelector('button');
 const notice = form.querySelector('[role="status"]');
 
+// Turnstile's flexible widget requires at least 300 pixels.
+const widget = form.querySelector('.cf-turnstile');
+if (widget.clientWidth < 300) widget.dataset.size = 'compact';
+
 function updateOther() {
   other.hidden = other.disabled = !otherChoice.checked;
   other.required = otherChoice.checked;
