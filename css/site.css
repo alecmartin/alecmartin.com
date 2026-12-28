@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light dark;
+  --paper: #faf9f6;
+  --ink: #252224;
+  --text: #413c40;
+  --soft: #70686d;
+  --rule: #ded9d6;
+  --edge: #a99ea6;
+  --accent: #78476d;
+  --field: #fffefa;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b191c;
+    --ink: #fcf7f8;
+    --text: #ded8dc;
+    --soft: #b6acb4;
+    --rule: #423d42;
+    --edge: #81757e;
+    --accent: #e0afcf;
+    --field: #252226;
+  }
+  .mark { filter: brightness(1.8); }
+}
+* { box-sizing: border-box; }
+body {
+  margin: auto;
+  width: min(88%, 64rem);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--text);
+  font: 1rem/1.55 system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+header, nav { display: flex; align-items: center; }
+header {
+  justify-content: space-between;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.mark img { display: block; }
+nav { gap: 2rem; font-weight: 500; }
+a { color: var(--accent); text-underline-offset: .4em; }
+nav a { color: var(--ink); text-decoration: none; padding: .45rem 0; }
+nav [aria-current], a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+main { margin: auto 0; padding: clamp(3rem, 7vw, 6rem) 0; }
+h1 {
+  color: var(--ink);
+  font: normal clamp(3rem, 6vw, 4.75rem)/1.04 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.05em;
+  margin: 0 0 1.6rem;
+}
+.bio, form {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+.portrait { width: 100%; height: auto; border-radius: .35rem; }
+article { font-size: clamp(1.04rem, 1.35vw, 1.125rem); line-height: 1.62; overflow-wrap: anywhere; }
+article p { margin: 0 0 1em; }
+.action { display: inline-flex; gap: .65rem; align-items: center; font-weight: 600; margin-top: .4rem; }
+.action, .action:hover { text-decoration: none; border-bottom: 1px solid; padding-bottom: .12rem; }
+.action span, button span { font: 1.4em/1 system-ui, sans-serif; }
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 1.65rem 0 2rem;
+  font-size: .875rem;
+  color: var(--soft);
+}
+.contact { padding-block: clamp(2rem, 4.5vw, 4rem); }
+.contact h1 { margin-bottom: 2.25rem; }
+form { grid-template-columns: 1fr 1fr; align-items: start; }
+fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+legend, .fields label { font-weight: 600; padding: 0; color: var(--ink); }
+.hint { margin: .15rem 0 .8rem; color: var(--soft); font-size: .93rem; }
+fieldset label {
+  display: flex;
+  gap: .75rem;
+  padding: .45rem 0;
+  cursor: pointer;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+input[type=checkbox] {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: .17rem 0 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+.fields { min-width: 0; }
+.fields label { display: block; margin-bottom: 1.15rem; }
+input:is([type=text], [type=email]):not([hidden]), textarea {
+  display: block;
+  width: 100%;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: .3rem;
+  font: 400 1rem/1.5 system-ui, sans-serif;
+  padding: .65rem .8rem;
+  margin-top: .4rem;
+}
+textarea { resize: vertical; min-height: 8rem; }
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+  font: 600 1rem/1.5 system-ui, sans-serif;
+  background: var(--accent);
+  color: var(--paper);
+  padding: .8rem 1.25rem;
+  border-radius: .3rem;
+  border: 0;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.12); }
+button:disabled { opacity: .65; cursor: wait; }
+[role=status] { margin: .8rem 0 0; font-weight: 500; color: var(--accent); }
+@media (max-width: 49rem) {
+  body { max-width: 35rem; }
+  header { padding: 1rem 0; }
+  nav { gap: 1.5rem; }
+  .bio, form { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  main { padding-block: 2.25rem; }
+  .portrait { width: min(52%, 13rem); }
+  h1, .contact h1 { margin-bottom: 1.25rem; }
+}

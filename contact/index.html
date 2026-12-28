@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Alec Martin</title>
+  <meta name="description" content="Contact Alec Martin about sound, live production, equipment, software, or hardware.">
+  <link rel="canonical" href="https://alecmartin.com/contact/">
+  <link rel="icon" href="/images/wave.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/contact/form.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="mark" href="/" aria-label="Alec Martin home"><img src="/images/wave.svg" alt="" width="52" height="32"></a>
+    <nav aria-label="Main">
+      <a href="/">Bio</a>
+      <a href="/contact/" aria-current="page">Contact</a>
+    </nav>
+  </header>
+  <main class="contact">
+    <h1>Contact</h1>
+    <noscript>Please enable JavaScript to send a message.</noscript>
+    <form method="post" action="https://contact.alecmartin.com/send">
+      <fieldset>
+        <legend>Inquiry type</legend>
+        <p class="hint">Select all that apply.</p>
+        <label><input type="checkbox" name="inquiry" value="sound"> <span>Sound Engineering/<wbr>Sound Design/<wbr>Live Mixing</span></label>
+        <label><input type="checkbox" name="inquiry" value="rf"> <span>RF/<wbr>Network (Wireless IEM/<wbr>Mic/<wbr>Wifi; Ethernet/<wbr>IP/<wbr>DANTE) Live Production/<wbr>Coordination/<wbr>Design/<wbr>Consultation</span></label>
+        <label><input type="checkbox" name="inquiry" value="acoustics"> <span>Acoustics Design/<wbr>Consultation</span></label>
+        <label><input type="checkbox" name="inquiry" value="equipment"> <span>Equipment Design/<wbr>Purchase Consultation</span></label>
+        <label><input type="checkbox" name="inquiry" value="repair"> <span>Sound Equipment/<wbr>Digital Instrument Repair</span></label>
+        <label><input type="checkbox" name="inquiry" value="software"> <span>Software Development</span></label>
+        <label><input type="checkbox" name="inquiry" value="hardware"> <span>Hardware Design</span></label>
+        <label><input type="checkbox" name="inquiry" value="other" id="other-choice" aria-controls="other"> <span>Other</span></label>
+        <input type="text" name="other" id="other" aria-label="Other inquiry type" placeholder="Describe your inquiry type" maxlength="200" hidden disabled>
+      </fieldset>
+      <div class="fields">
+        <label>Your email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>Subject<input type="text" name="subject" maxlength="150" required></label>
+        <label>Message<textarea name="body" rows="6" maxlength="6000" required></textarea></label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAHGMv__PC_INA3mv" data-size="flexible" data-action="contact" data-appearance="interaction-only" data-error-callback="verificationError"></div>
+        <button disabled>Send message <span aria-hidden="true">→</span></button>
+        <p role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </main>
+  <footer>© 2026 Alec Martin Technical LLC</footer>
+</body>
+</html>
